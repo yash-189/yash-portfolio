@@ -14,6 +14,29 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "merchant-os",
+    kind: "Web app",
+    name: "MerchantOS",
+    summary:
+      "A 12-module e-commerce operations and analytics ERP dashboard in Next.js 16: orders, warehouse stock, supplier purchase orders, GST-ready INR billing, discounts, audit logs and role-based access.",
+    highlights: [
+      "BFF authentication with httpOnly cookies and single-flight 401 token refresh",
+      "Role-based access enforced across navigation, route guards and mock API routes",
+      "One typed DataTable shared across orders, customers, inventory, finance and governance",
+    ],
+    stack: ["Next.js", "TypeScript", "React Query", "Tailwind CSS", "shadcn/ui", "Vitest", "Recharts", "Zod"],
+    year: "2026",
+    image: "/projects/merchantos/dashboard.png",
+    screens: [
+      { src: "/projects/merchantos/orders.png", alt: "MerchantOS orders table and live workspace activity rail", width: 1600, height: 920 },
+      { src: "/projects/merchantos/analytics.png", alt: "MerchantOS analytics conversion funnel and revenue comparison", width: 1600, height: 920 },
+      { src: "/projects/merchantos/inventory.png", alt: "MerchantOS multi-warehouse stock and purchase orders", width: 1600, height: 920 },
+      { src: "/projects/merchantos/order-detail-dark.png", alt: "MerchantOS order detail, payment fees and lifecycle timeline in dark mode", width: 1600, height: 920 },
+    ],
+    github: "https://github.com/yash-189/merchant-os",
+    live: "https://merchant-os-jet.vercel.app",
+  },
+  {
     id: "yatrik",
     kind: "Web app",
     name: "Yatrik",
@@ -51,19 +74,6 @@ export const projects: Project[] = [
       { src: "/projects/eatsxpress/order.jpg", alt: "EatsXpress home, restaurant menu, cart and account screens", width: 1600, height: 813 },
     ],
     github: "https://github.com/yash-189/Eatsxpress",
-  },
-  {
-    id: "react-dashboard",
-    kind: "Web app",
-    name: "eCommerce Dashboard",
-    summary:
-      "A close build of the ByeWind eCommerce dashboard design: KPI cards, revenue and projection charts, a sales map, and an orders table with search, sorting, filters and row selection.",
-    highlights: ["One reusable data table built on TanStack Table", "Loading, empty and error states for every table", "Light and dark themes, matched to the design"],
-    stack: ["React", "React Query", "TanStack Table", "Recharts", "shadcn/ui"],
-    year: "2025",
-    image: "/projects/dashboard-mockup.jpg",
-    github: "https://github.com/yash-189/react-dashboard",
-    live: "https://react-dashboard-psi-three.vercel.app",
   },
   {
     id: "clover",
@@ -123,6 +133,31 @@ export type Story = {
 };
 
 export const stories: Record<string, Story> = {
+  "merchant-os": {
+    role: "Design, frontend & mock API",
+    hook: "A 12-module commerce ERP where orders, stock, invoices and audit logs stay in sync.",
+    problem:
+      "Most admin templates stop at disconnected tables. A real store back office needs secure cookie auth, role restrictions that hold up on the server, shared table primitives and mutations that ripple across stock, billing and the audit trail.",
+    decisions: [
+      {
+        title: "BFF cookie auth with single-flight refresh",
+        body: "Tokens sit in httpOnly cookies behind a Next.js proxy and are signed with HMAC so sessions hold across serverless instances. Concurrent 401 responses share one refresh request instead of racing.",
+      },
+      {
+        title: "RBAC across menus, routes and handlers",
+        body: "Switching between Operations Admin and Catalog Manager filters the sidebar, blocks restricted URLs with a route guard and rejects unauthorized API calls with 403.",
+      },
+      {
+        title: "Cross-module side effects in MSW",
+        body: "Receiving a purchase order increments warehouse stock and flips out-of-stock products active, order updates reconcile payouts, and every mutation records an audit log entry.",
+      },
+    ],
+    details: [
+      "12+ modules across Commerce, Inventory, Finance, Growth and Governance",
+      "Shared typed DataTable with loading skeletons, empty/error states and URL-synced filters",
+      "Tested with Vitest + MSW and checked in GitHub Actions CI on every push",
+    ],
+  },
   yatrik: {
     role: "Design and build",
     hook: "Book tours and cabs across India, with payments verified on the server.",
@@ -146,31 +181,6 @@ export const stories: Record<string, Story> = {
       "Tours filterable by region and theme, with day-by-day itineraries",
       "Cab booking with all-inclusive fares worked out up front",
       "Sessions in an HMAC-signed, httpOnly cookie that the server verifies on every request",
-    ],
-  },
-  "react-dashboard": {
-    role: "Frontend build",
-    hook: "A close build of an eCommerce dashboard design, with a reusable data table and every state handled.",
-    problem:
-      "A dashboard design shows the happy path: full tables and finished charts. A real build also has to handle loading, empty results and errors, work in light and dark, and stay faithful to the spacing and type in the file.",
-    decisions: [
-      {
-        title: "One data table for every list",
-        body: "Search, sorting, filters, pagination and row selection live in a single DataTable built on TanStack Table. Each new list only defines its columns.",
-      },
-      {
-        title: "Every state designed, not just the full one",
-        body: "Tables have their own loading skeleton, empty state and error state with a retry, so the layout holds whatever the data does.",
-      },
-      {
-        title: "shadcn/ui as the base, styled to the design",
-        body: "Accessible primitives came from shadcn/ui, so the time went into matching spacing, type and colour to the design instead of rebuilding dropdowns and dialogs.",
-      },
-    ],
-    details: [
-      "KPI cards, projection and revenue charts, and a sales map with Recharts",
-      "Light and dark themes",
-      "Collapsible sidebars for navigation, notifications and activity",
     ],
   },
   eatsxpress: {
@@ -293,6 +303,8 @@ export const skillGroups: SkillGroup[] = [
       "Figma",
       "Git",
       "GitHub",
+      "GitHub Actions",
+      "Vitest",
       "Vercel",
       "Vite",
       "Lighthouse",

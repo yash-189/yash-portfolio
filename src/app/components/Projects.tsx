@@ -48,8 +48,8 @@ function Stack({ items, max = 3, pill = false }: { items: string[]; max?: number
 }
 
 const imageSize: Record<string, [number, number]> = {
+  "merchant-os": [1600, 920],
   yatrik: [1600, 900],
-  "react-dashboard": [2880, 1800],
   eatsxpress: [2400, 1120],
   clover: [3200, 2000],
   wearly: [3200, 2000],
